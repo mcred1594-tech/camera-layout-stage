@@ -31,7 +31,7 @@ button.pri{background:var(--acc);color:#16130c;border-color:var(--acc);font-weig
 #hud{position:absolute;left:8px;top:6px;font-size:13px;color:#cfcdc5;pointer-events:none;text-shadow:0 1px 2px #000}
 #tip{position:absolute;right:8px;bottom:6px;font-size:13px;color:var(--dim);pointer-events:none;text-align:right}
 </style>
-<div id="wrap"><div id="stage"><div id="hud"></div><div id="tip">한 손가락: 카메라 돌리기 · 인물 끌기: 자리 옮기기<br>머리 위 파란 고리 돌리기: 몸 돌리기 · 두 손가락: 끌면 시점 이동 · 벌리면 가까이 · 비틀면 회전</div></div></div>
+<div id="wrap"><div id="stage"><div id="hud"></div><div id="tip" data-en="One finger: orbit camera · Drag a person: move them<br>Turn the blue ring above a head: turn the body · Two fingers: drag to pan · pinch to zoom · twist to rotate">한 손가락: 카메라 돌리기 · 인물 끌기: 자리 옮기기<br>머리 위 파란 고리 돌리기: 몸 돌리기 · 두 손가락: 끌면 시점 이동 · 벌리면 가까이 · 비틀면 회전</div></div></div>
 
 <style>
 #panel{background:var(--panel);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-height:46dvh;overflow-y:auto}
@@ -46,28 +46,29 @@ input[type=range]{flex:1;accent-color:var(--acc);min-height:32px;padding:0;backg
 .note{font-size:13px;color:var(--dim)}
 </style>
 <div id="panel">
-  <div class="row"><span class="k">렌즈</span><input id="mm" type="range" min="14" max="135" step="1" value="35"><span class="v" id="mmv"></span></div>
-  <div class="row"><span class="k">높이</span><input id="el" type="range" min="-25" max="85" step="1" value="8"><span class="v" id="elv"></span></div>
-  <div class="row"><span class="k">비율</span>
+  <div class="row"><span class="k" data-en="Lens">렌즈</span><input id="mm" type="range" min="14" max="135" step="1" value="35"><span class="v" id="mmv"></span></div>
+  <div class="row"><span class="k" data-en="Height">높이</span><input id="el" type="range" min="-25" max="85" step="1" value="8"><span class="v" id="elv"></span></div>
+  <div class="row"><span class="k" data-en="Ratio">비율</span>
     <select id="asp" style="flex:1"><option>4:5</option><option>9:16</option><option>3:4</option><option>1:1</option><option>16:9</option></select>
-    <button id="center" style="flex:1">가운데 맞추기</button></div>
-  <div class="row"><button id="add">＋ 인물 추가</button><button id="save" class="pri">저장 → 프롬프트</button></div>
+    <button id="center" style="flex:1" data-en="Center">가운데 맞추기</button></div>
+  <div class="row"><button id="add" data-en="＋ Add person">＋ 인물 추가</button><button id="save" class="pri" data-en="Save → Prompt">저장 → 프롬프트</button></div>
   <div id="sel">
-    <div class="row"><span class="k">이름</span><input id="nm" type="text" maxlength="16"><button id="del" style="flex:none">삭제</button></div>
-    <div class="row"><span class="k">자세</span>
-      <select id="pose" style="flex:1"><option value="stand">서기</option><option value="sit">앉기</option><option value="kneel">무릎 꿇기</option><option value="crouch">웅크리기</option><option value="faceup">누움(하늘 봄)</option><option value="facedown">엎드림</option></select></div>
-    <div class="row"><span class="k">몸 방향</span><input id="yaw" type="range" min="-180" max="180" step="5"><span class="v" id="yawv"></span></div>
-    <div class="row"><span class="k">고개</span><input id="hd" type="range" min="-80" max="80" step="5" value="0"><span class="v" id="hdv"></span></div>
-    <div class="row"><button id="toCam">카메라 보기</button><button id="awayCam">등 돌리기</button><button id="toOther">상대 보기</button></div>
-    <div class="row"><span class="k">행동</span><input id="memo" type="text" placeholder="예: 칼을 위로 들어 내리치려 함"></div>
+    <div class="row"><span class="k" data-en="Name">이름</span><input id="nm" type="text" maxlength="16"><button id="del" style="flex:none" data-en="Delete">삭제</button></div>
+    <div class="row"><span class="k" data-en="Pose">자세</span>
+      <select id="pose" style="flex:1"><option value="stand" data-en="Standing">서기</option><option value="sit" data-en="Sitting">앉기</option><option value="kneel" data-en="Kneeling">무릎 꿇기</option><option value="crouch" data-en="Crouching">웅크리기</option><option value="faceup" data-en="Lying face up">누움(하늘 봄)</option><option value="facedown" data-en="Lying face down">엎드림</option></select></div>
+    <div class="row"><span class="k" data-en="Body">몸 방향</span><input id="yaw" type="range" min="-180" max="180" step="5"><span class="v" id="yawv"></span></div>
+    <div class="row"><span class="k" data-en="Head">고개</span><input id="hd" type="range" min="-80" max="80" step="5" value="0"><span class="v" id="hdv"></span></div>
+    <div class="row"><button id="toCam" data-en="Face camera">카메라 보기</button><button id="awayCam" data-en="Turn away">등 돌리기</button><button id="toOther" data-en="Face other">상대 보기</button></div>
+    <div class="row"><span class="k" data-en="Action">행동</span><input id="memo" type="text" placeholder="예: 칼을 위로 들어 내리치려 함" data-en-ph="e.g. raising a sword overhead, about to strike"></div>
   </div>
-  <div class="row"><button id="loadBtn">저장한 구도 열기</button></div>
+  <div class="row"><button id="loadBtn" data-en="Open saved layouts">저장한 구도 열기</button><button id="langBtn" style="flex:none">EN</button></div>
 </div>
 
 <style>
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .modal.on{display:flex}
 .sheet{background:var(--panel);width:min(640px,100%);max-height:88dvh;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.sheet>*{flex:none}
 .sheet h2{margin:0;font-size:18px}
 .sheet h3{margin:6px 0 0;font-size:14px;color:var(--dim);font-weight:500}
 .sheet pre{margin:0;white-space:pre-wrap;word-break:break-word;background:#121318;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:240px;overflow:auto}
@@ -77,24 +78,30 @@ input[type=range]{flex:1;accent-color:var(--acc);min-height:32px;padding:0;backg
 .list button{display:block;width:100%;text-align:left;margin-bottom:6px}
 </style>
 <div class="modal" id="out"><div class="sheet">
-  <h2>저장한 구도</h2>
-  <p class="note" style="margin:0">아래 "채팅용" 글 전체를 복사해서 채팅에 붙여 넣으면, 몸 자세까지 채운 완성 프롬프트로 바꿔 줘요.</p>
-  <div class="row"><input id="saveName" type="text" placeholder="구도 이름 (예: 절벽 대치)" style="flex:1"><button id="keep" style="flex:none">보관</button></div>
-  <h3>한눈에 보기</h3><pre id="ko"></pre>
-  <h3>나머지 프롬프트 (배경, 화풍, 인물 외모, 빛 등)</h3>
+  <h2 data-en="Saved layout">저장한 구도</h2>
+  <p class="note" style="margin:0" data-en="Copy the whole &quot;For chat&quot; text below and paste it into Claude to get a finished prompt with poses filled in. Or copy the combined prompt straight into any image tool.">아래 "채팅용" 글 전체를 복사해서 채팅에 붙여 넣으면, 몸 자세까지 채운 완성 프롬프트로 바꿔 줘요.</p>
+  <div class="row"><input id="saveName" type="text" placeholder="구도 이름 (예: 절벽 대치)" data-en-ph="Layout name (e.g. cliff standoff)" style="flex:1"><button id="keep" style="flex:none" data-en="Keep">보관</button></div>
+  <h3 data-en="At a glance">한눈에 보기</h3><pre id="ko"></pre>
+  <h3 data-en="Rest of the prompt (background, art style, looks, light)">나머지 프롬프트 (배경, 화풍, 인물 외모, 빛 등)</h3>
   <textarea id="extra" placeholder="예: Dark heavy Korean wuxia webtoon style. Character A is a young swordsman in a worn black robe, long tied-up hair. Misty bamboo forest at dusk, cold blue light."></textarea>
-  <h3>합친 프롬프트 (구도 + 나머지)</h3><pre id="merged"></pre>
-  <div class="row"><button id="copyMerged" class="pri">합친 프롬프트 복사</button></div>
-  <h3>채팅용 (영어 구도 + 구도 코드)</h3><pre id="en"></pre>
-  <div class="row"><button id="copy">채팅용 복사</button><button id="close">닫기</button></div>
-  <h3>구도 사진 (길게 눌러 저장)</h3><img id="shot" alt="저장한 구도 화면">
+  <h3 data-en="Combined prompt (layout + rest) — paste into any image tool">합친 프롬프트 (구도 + 나머지)</h3><pre id="merged"></pre>
+  <div class="row"><button id="copyMerged" class="pri" data-en="Copy combined prompt">합친 프롬프트 복사</button></div>
+  <h3 data-en="For chat (layout + layout code)">채팅용 (영어 구도 + 구도 코드)</h3><pre id="en"></pre>
+  <div class="row"><button id="copy" data-en="Copy for chat">채팅용 복사</button><button id="close" data-en="Close">닫기</button></div>
+  <h3 data-en="Layout snapshot (long-press to save)">구도 사진 (길게 눌러 저장)</h3><img id="shot" alt="저장한 구도 화면">
 </div></div>
-<div class="modal" id="lib"><div class="sheet"><h2>저장한 구도</h2><div class="list" id="libList"></div><button id="libClose">닫기</button></div></div>
+<div class="modal" id="lib"><div class="sheet"><h2 data-en="Saved layouts">저장한 구도</h2><div class="list" id="libList"></div><button id="libClose" data-en="Close">닫기</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
+let LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q)return q==='ko'?'ko':'en';const s=localStorage.getItem('lang');if(s)return s}catch(_){}return (navigator.language||'').toLowerCase().startsWith('ko')?'ko':'en'})();
+const L=(ko,en)=>LANG==='en'?en:ko;
+function applyLang(){document.documentElement.lang=LANG;document.title=L('구도 잡기 판','Camera Layout Stage');
+  for(const el of document.querySelectorAll('[data-en]')){if(el.dataset.ko===undefined)el.dataset.ko=el.innerHTML;el.innerHTML=LANG==='en'?el.dataset.en:el.dataset.ko}
+  for(const el of document.querySelectorAll('[data-en-ph]')){if(el.dataset.koPh===undefined)el.dataset.koPh=el.placeholder;el.placeholder=LANG==='en'?el.dataset.enPh:el.dataset.koPh}
+  $('langBtn').textContent=LANG==='en'?'한국어':'EN';$('extra').placeholder=L('예: 어두운 무협 웹툰 그림체. A는 낡은 검은 도포를 입은 젊은 검객, 긴 묶은 머리. 해질녘 안개 낀 대숲, 차가운 푸른 빛.','e.g. Dark heavy Korean wuxia webtoon style. Character A is a young swordsman in a worn black robe, long tied-up hair. Misty bamboo forest at dusk, cold blue light.')}
 const stage=$('stage'),wrap=$('wrap');
 const ASP={'4:5':4/5,'9:16':9/16,'3:4':3/4,'1:1':1,'16:9':16/9};
 let aspect='4:5';
@@ -163,17 +170,17 @@ function updCam(){
   camera.position.set(cam.target.x+cam.dist*Math.cos(e)*Math.sin(a),cam.target.y+cam.dist*Math.sin(e),cam.target.z+cam.dist*Math.cos(e)*Math.cos(a));
   camera.lookAt(cam.target);camera.setFocalLength(cam.mm);camera.updateProjectionMatrix();
 }
-function lensKo(mm){return mm<24?'아주 넓은 광각':mm<35?'광각':mm<60?'표준':mm<100?'망원':'아주 먼 망원'}
+function lensKo(mm){return mm<24?L('아주 넓은 광각','ultra-wide'):mm<35?L('광각','wide'):mm<60?L('표준','standard'):mm<100?L('망원','telephoto'):L('아주 먼 망원','long telephoto')}
 function pitchInfo(){
   const d=new THREE.Vector3();camera.getWorldDirection(d);const p=Math.asin(d.y)*180/Math.PI;
-  if(p<-60)return{ko:'바로 위에서 내려다봄',en:"bird's-eye view looking straight down"};
-  if(p<-25)return{ko:'위에서 내려다봄',en:'high angle looking down'};
-  if(p<-8)return{ko:'조금 위에서',en:'slightly high angle'};
-  if(p<=8)return{ko:'눈높이',en:'eye-level camera'};
-  if(p<=25)return{ko:'조금 아래에서',en:'slightly low angle looking up'};
-  return{ko:'바닥에서 올려다봄',en:"low angle, worm's-eye view looking up"};
+  if(p<-60)return{ko:L('바로 위에서 내려다봄',"bird's-eye"),en:"bird's-eye view looking straight down"};
+  if(p<-25)return{ko:L('위에서 내려다봄',"high angle"),en:'high angle looking down'};
+  if(p<-8)return{ko:L('조금 위에서',"slightly high"),en:'slightly high angle'};
+  if(p<=8)return{ko:L('눈높이',"eye level"),en:'eye-level camera'};
+  if(p<=25)return{ko:L('조금 아래에서',"slightly low"),en:'slightly low angle looking up'};
+  return{ko:L('바닥에서 올려다봄',"worm's-eye"),en:"low angle, worm's-eye view looking up"};
 }
-function hud(){$('hud').textContent=`${cam.mm}mm ${lensKo(cam.mm)} · ${pitchInfo().ko} · 거리 ${cam.dist.toFixed(1)}m`;
+function hud(){$('hud').textContent=`${cam.mm}mm ${lensKo(cam.mm)} · ${pitchInfo().ko} · ${L('거리','distance')} ${cam.dist.toFixed(1)}m`;
   $('mmv').textContent=`${cam.mm}mm ${lensKo(cam.mm)}`;$('elv').textContent=pitchInfo().ko;$('mm').value=cam.mm;$('el').value=Math.round(cam.el);}
 
 function select(c){
@@ -222,7 +229,7 @@ stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up
 stage.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.min(30,Math.max(1.2,cam.dist*(1+e.deltaY*.001)));updCam()},{passive:false});
 
 function setHead(c,v){c.headYaw=Math.round(Math.max(-80,Math.min(80,v)));applyPose(c);if(c===sel)showHead(c)}
-function showHead(c){$('hd').value=c.headYaw;const h=c.headYaw;$('hdv').textContent=h===0?'정면':`${h>0?'왼쪽':'오른쪽'} ${Math.abs(h)}°`}
+function showHead(c){$('hd').value=c.headYaw;const h=c.headYaw;$('hdv').textContent=h===0?L('정면','forward'):`${h>0?L('왼쪽','left'):L('오른쪽','right')} ${Math.abs(h)}°`}
 function headFromPointer(c,e){
   const pw=new THREE.Vector3();c.handle.getWorldPosition(pw);
   const pl=new THREE.Plane(new THREE.Vector3(0,1,0),-pw.y);setNdc(e);
@@ -340,28 +347,28 @@ let last=null;
 $('save').onclick=()=>{
   const ring=sel;if(ring){ring.ring.visible=false;ring.handle.visible=false}renderer.render(scene,camera);
   $('shot').src=renderer.domElement.toDataURL('image/png');if(ring){ring.ring.visible=true;ring.handle.visible=true}
-  last=analyze();$('ko').textContent=last.ko;$('en').textContent=last.en;$('copy').textContent='채팅용 복사';
+  last=analyze();$('ko').textContent=LANG==='en'?last.en.split('\n\n[구도 코드]')[0].replace(/^\[구도\]\n/,''):last.ko;$('en').textContent=last.en;$('copy').textContent=L('채팅용 복사','Copy for chat');
   try{$('extra').value=localStorage.getItem('extraPrompt')||$('extra').value}catch(_){}
   merge();$('out').classList.add('on');
 };
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last.en);$('copy').textContent='복사했어요'}catch(_){const r=document.createRange();r.selectNodeContents($('en'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='글이 선택됐어요. 복사를 눌러 주세요'}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last.en);$('copy').textContent=L('복사했어요','Copied')}catch(_){const r=document.createRange();r.selectNodeContents($('en'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent=L('글이 선택됐어요. 복사를 눌러 주세요','Text selected — press Copy')}};
 $('close').onclick=()=>$('out').classList.remove('on');
 function merge(){if(!last)return;const comp=last.en.split('\n\n[구도 코드]')[0].replace(/^\[구도\]\n/,'').split('\n').join(' ');
-  const ex=$('extra').value.trim();$('merged').textContent=ex?comp+'\n\n'+ex:comp;$('copyMerged').textContent='합친 프롬프트 복사'}
+  const ex=$('extra').value.trim();$('merged').textContent=ex?comp+'\n\n'+ex:comp;$('copyMerged').textContent=L('합친 프롬프트 복사','Copy combined prompt')}
 $('extra').oninput=()=>{merge();try{localStorage.setItem('extraPrompt',$('extra').value)}catch(_){}};
-$('copyMerged').onclick=async()=>{try{await navigator.clipboard.writeText($('merged').textContent);$('copyMerged').textContent='복사했어요'}catch(_){const r=document.createRange();r.selectNodeContents($('merged'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyMerged').textContent='글이 선택됐어요. 복사를 눌러 주세요'}};
+$('copyMerged').onclick=async()=>{try{await navigator.clipboard.writeText($('merged').textContent);$('copyMerged').textContent=L('복사했어요','Copied')}catch(_){const r=document.createRange();r.selectNodeContents($('merged'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyMerged').textContent=L('글이 선택됐어요. 복사를 눌러 주세요','Text selected — press Copy')}};
 const store={get(){try{return JSON.parse(localStorage.getItem('layouts')||'[]')}catch(_){return[]}},set(v){try{localStorage.setItem('layouts',JSON.stringify(v));return true}catch(_){return false}}};
-$('keep').onclick=()=>{const L=store.get();L.unshift({name:$('saveName').value||`구도 ${L.length+1}`,code:last.code});$('keep').textContent=store.set(L.slice(0,30))?'보관됨':'보관 못 함'};
+$('keep').onclick=()=>{const L=store.get();L.unshift({name:$('saveName').value||`${LANG==='en'?'Layout':'구도'} ${L.length+1}`,code:last.code});$('keep').textContent=store.set(L.slice(0,30))?(LANG==='en'?'Kept':'보관됨'):(LANG==='en'?'Could not keep':'보관 못 함')};
 function showLib(){const L=store.get();$('libList').innerHTML='';
-  if(!L.length){const p=document.createElement('p');p.className='note';p.textContent='아직 보관한 구도가 없어요. 저장 화면에서 "보관"을 누르면 여기 쌓여요.';$('libList').append(p)}
+  if(!L.length){const p=document.createElement('p');p.className='note';p.textContent=LANG==='en'?'No saved layouts yet. Press "Keep" on the save screen to add one.':'아직 보관한 구도가 없어요. 저장 화면에서 "보관"을 누르면 여기 쌓여요.';$('libList').append(p)}
   L.forEach((it,i)=>{const row=document.createElement('div');row.className='row';const b=document.createElement('button');b.textContent=it.name;b.onclick=()=>{loadState(it.code);$('lib').classList.remove('on')};
-    const d=document.createElement('button');d.textContent='지우기';d.style.flex='none';d.onclick=()=>{L.splice(i,1);store.set(L);showLib()};row.append(b,d);$('libList').append(row)});
+    const d=document.createElement('button');d.textContent=LANG==='en'?'Remove':'지우기';d.style.flex='none';d.onclick=()=>{L.splice(i,1);store.set(L);showLib()};row.append(b,d);$('libList').append(row)});
   $('lib').classList.add('on')}
-$('loadBtn').onclick=showLib;$('libClose').onclick=()=>$('lib').classList.remove('on');
+$('loadBtn').onclick=showLib;$('langBtn').onclick=()=>{LANG=LANG==='en'?'ko':'en';try{localStorage.setItem('lang',LANG)}catch(_){}applyLang();if(sel)showHead(sel)};$('libClose').onclick=()=>$('lib').classList.remove('on');
 new ResizeObserver(()=>{layout();updCam()}).observe(wrap);
 
 makeChar({name:'A',x:-.8,z:0,yaw:90});makeChar({name:'B',x:.8,z:0,yaw:-90});
-layout();updCam();select(null);loop();
+applyLang();layout();updCam();select(null);loop();
 }
 </script>
 </body>
